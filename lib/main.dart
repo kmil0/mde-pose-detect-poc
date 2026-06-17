@@ -1,20 +1,9 @@
 import 'package:flutter/material.dart';
 
+import 'src/app.dart';
+import 'src/features/pose_detection/pose_detection_dependencies.dart';
+
 void main() {
-  runApp(const MainApp());
-}
-
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: Text('Hello World!'),
-        ),
-      ),
-    );
-  }
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(App(poseDetectionDependencies: const PoseDetectionDependencies()));
 }
