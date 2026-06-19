@@ -1,6 +1,4 @@
 import 'dart:async';
-import 'dart:io';
-
 import 'package:camera/camera.dart';
 import 'package:flutter/widgets.dart';
 
@@ -145,9 +143,7 @@ class PoseDetectionController extends ChangeNotifier {
       camera,
       ResolutionPreset.medium,
       enableAudio: false,
-      imageFormatGroup: Platform.isAndroid
-          ? ImageFormatGroup.nv21
-          : ImageFormatGroup.bgra8888,
+      imageFormatGroup: ImageFormatGroup.yuv420,
     );
     _cameraController = controller;
     await controller.initialize();

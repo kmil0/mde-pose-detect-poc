@@ -1,23 +1,29 @@
 import 'dart:typed_data';
 
-enum CameraPixelFormat { nv21, bgra8888 }
-
-class CameraFrame {
-  const CameraFrame({
+class CameraPlaneData {
+  const CameraPlaneData({
     required this.bytes,
-    required this.width,
-    required this.height,
-    required this.rotationDegrees,
-    required this.pixelFormat,
     required this.bytesPerRow,
-    required this.isFrontFacing,
+    required this.bytesPerPixel,
   });
 
   final Uint8List bytes;
-  final double width;
-  final double height;
-  final int rotationDegrees;
-  final CameraPixelFormat pixelFormat;
   final int bytesPerRow;
+  final int bytesPerPixel;
+}
+
+class CameraFrame {
+  const CameraFrame({
+    required this.planes,
+    required this.width,
+    required this.height,
+    required this.rotationDegrees,
+    required this.isFrontFacing,
+  });
+
+  final List<CameraPlaneData> planes;
+  final int width;
+  final int height;
+  final int rotationDegrees;
   final bool isFrontFacing;
 }

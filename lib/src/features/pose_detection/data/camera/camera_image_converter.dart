@@ -25,24 +25,20 @@ class CameraImageConverter
     required CameraDescription camera,
   }) {
     final rotation = _rotationFor(camera, controller.value.deviceOrientation);
-    if (rotation == null || image.planes.length != 1) return null;
+    if (rotation == null || image.planes.isEmpty) return null;
 
-    final pixelFormat = switch (image.format.group) {
-      ImageFormatGroup.nv21 when Platform.isAndroid => CameraPixelFormat.nv21,
-      ImageFormatGroup.bgra8888 when Platform.isIOS =>
-        CameraPixelFormat.bgra8888,
-      _ => null,
-    };
-    if (pixelFormat == null) return null;
-
-    final plane = image.planes.first;
     return CameraFrame(
-      bytes: plane.bytes,
-      width: image.width.toDouble(),
-      height: image.height.toDouble(),
+      planes: [
+        for (final plane in image.planes)
+          CameraPlaneData(
+            bytes: plane.bytes,
+            bytesPerRow: plane.bytesPerRow,
+            bytesPerPixel: plane.bytesPerPixel ?? 1,
+          ),
+      ],
+      width: image.width,
+      height: image.height,
       rotationDegrees: rotation,
-      pixelFormat: pixelFormat,
-      bytesPerRow: plane.bytesPerRow,
       isFrontFacing: camera.lensDirection == CameraLensDirection.front,
     );
   }
